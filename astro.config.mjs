@@ -90,6 +90,15 @@ export default defineConfig({
 				plugins: [titleLinkPlugin()],
 			},
 			head: [{
+				// Let browsers and feed readers discover the news feed
+				tag: 'link',
+				attrs: {
+					rel: 'alternate',
+					type: 'application/rss+xml',
+					title: 'Diesel News',
+					href: '/news/rss.xml',
+				},
+			}, {
 				tag: 'script',
 				attrs: {
 					defer: true,

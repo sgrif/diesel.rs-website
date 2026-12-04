@@ -1,0 +1,27 @@
+---
+// src/components/PageTitle.astro
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const date = data.date;
+---
+
+<Default />
+{
+	date && (
+		<p class="publish-date">
+			Published{' '}
+			<time datetime={date.toISOString().slice(0, 10)}>
+				{date.toLocaleDateString(data.lang ?? 'en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+			</time>
+		</p>
+	)
+}
+
+<style>
+	.publish-date {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		margin-top: 0.5rem;
+	}
+</style>

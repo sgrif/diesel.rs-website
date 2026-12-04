@@ -3,6 +3,8 @@ title: "News"
 lang: en-US
 ---
 
+Subscribe to the [RSS feed](/news/rss.xml) to get notified about new Diesel releases.
+
 #### [Diesel 2.4.0](/news/2_4_0_release)
 <br />
 
