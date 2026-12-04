@@ -1,0 +1,40 @@
+---
+// "Published <date>" line, used below news post titles and on the news index.
+// Pass either `date` directly or `post`, the id of a news entry
+// (e.g. "news/2_4_0_release"), to read the date from its frontmatter.
+import { getEntry } from 'astro:content';
+
+interface Props {
+	date?: Date;
+	post?: string;
+	lang?: string;
+}
+
+let { date, post, lang } = Astro.props;
+if (post) {
+	const entry = await getEntry('docs', post);
+	if (!entry) throw new Error(`PublishDate: no docs entry with id "${post}"`);
+	if (!entry.data.date) throw new Error(`PublishDate: "${post}" has no \`date\` in its frontmatter`);
+	date = entry.data.date;
+	lang ??= entry.data.lang;
+}
+---
+
+{
+	date && (
+		<p class="publish-date">
+			Published{' '}
+			<time datetime={date.toISOString().slice(0, 10)}>
+				{date.toLocaleDateString(lang ?? 'en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+			</time>
+		</p>
+	)
+}
+
+<style>
+	.publish-date {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		margin-top: 0.5rem;
+	}
+</style>
