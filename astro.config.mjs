@@ -81,6 +81,8 @@ export default defineConfig({
 				SocialIcons: './src/components/Header.astro',
 				// Override ThemeProvider to set dark theme as default
 				ThemeProvider: './src/components/ThemeProvider.astro',
+				// Add a mobile menu with the top-level links to the header
+				Header: './src/components/SiteHeader.astro',
 				// Show the publish date below the title of news posts
 				PageTitle: './src/components/PageTitle.astro',
 			},

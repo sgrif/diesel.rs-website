@@ -1,12 +1,13 @@
 ---
+// Replaces the SocialIcons area: shows the top-level links next to the
+// GitHub icon. Starlight hides this area on narrow screens, which is why
+// SiteHeader.astro adds a separate mobile menu.
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { navLinks } from '../data/navLinks.js';
 ---
 
 <div class="header-links">
-  <a href="/news">News</a>
-  <a href="/guides">Guides</a>
-  <a href="/api_docs">API Docs</a>
-  <a href="/changelog">Changelog</a>
+  {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
 </div>
 
 <Default>

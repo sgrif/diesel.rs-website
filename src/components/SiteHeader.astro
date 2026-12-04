@@ -1,0 +1,129 @@
+---
+// Starlight's default header plus a "Menu" dropdown for narrow screens.
+// Starlight hides the header links (see Header.astro) below 50rem, and the
+// splash home page has no sidebar/hamburger menu either, so without this
+// there is no way to reach news, API docs or the changelog on mobile.
+// See https://github.com/sgrif/diesel.rs-website/issues/332
+import Default from '@astrojs/starlight/components/Header.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { navLinks } from '../data/navLinks.js';
+---
+
+<div class="site-header">
+	<div class="default-header">
+		<Default />
+	</div>
+	<details class="mobile-nav print:hidden">
+		<summary>
+			Menu
+			<Icon name="down-caret" class="caret" />
+		</summary>
+		<nav aria-label="Site">
+			<ul>
+				{navLinks.map((link) => (
+					<li><a href={link.href}>{link.label}</a></li>
+				))}
+			</ul>
+		</nav>
+	</details>
+</div>
+
+<script>
+	// Close the menu when clicking outside of it or pressing Escape
+	const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+	if (menu) {
+		document.addEventListener('click', (event) => {
+			if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+		});
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && menu.open) {
+				menu.open = false;
+				menu.querySelector('summary')?.focus();
+			}
+		});
+	}
+</script>
+
+<style>
+	.site-header {
+		display: flex;
+		align-items: center;
+		gap: var(--sl-nav-gap);
+		height: 100%;
+	}
+
+	.default-header {
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+	}
+
+	.mobile-nav {
+		position: relative;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		cursor: pointer;
+		list-style: none;
+		padding: 0.25rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		white-space: nowrap;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.mobile-nav[open] .caret {
+		transform: rotate(180deg);
+	}
+
+	nav {
+		position: absolute;
+		inset-inline-end: 0;
+		top: calc(100% + 0.5rem);
+		z-index: var(--sl-z-index-menu);
+		min-width: 10rem;
+		background-color: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-shade);
+		border-radius: 0.5rem;
+		box-shadow: var(--sl-shadow-md);
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0.5rem 0;
+	}
+
+	a {
+		display: block;
+		padding: 0.5rem 1rem;
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+
+	a:hover,
+	a:focus-visible {
+		color: var(--primary-gold-hover);
+	}
+
+	/* On wide screens the links are visible in the header itself */
+	@media (min-width: 50rem) {
+		.mobile-nav {
+			display: none;
+		}
+	}
+
+	/* The hamburger menu on doc pages shows SocialIcons (and thus the links)
+	   in its footer; the header menu already covers that on mobile */
+	:global(.mobile-preferences .header-links) {
+		display: none;
+	}
+</style>
