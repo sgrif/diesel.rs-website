@@ -81,6 +81,8 @@ export default defineConfig({
 				SocialIcons: './src/components/Header.astro',
 				// Override ThemeProvider to set dark theme as default
 				ThemeProvider: './src/components/ThemeProvider.astro',
+				// Show the publish date below the title of news posts
+				PageTitle: './src/components/PageTitle.astro',
 			},
 			customCss: ['./src/assets/css/main.css'],
 			plugins: [starlightChangelogs()],

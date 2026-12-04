@@ -1,6 +1,7 @@
 ---
 title: "Diesel 2.2.0"
 lang: "en-US"
+date: 2024-05-31
 ---
 
 

@@ -1,6 +1,7 @@
 ---
 title: "Diesel 2.4.0"
 lang: "en-US"
+date: 2026-11-13
 ---
 
 

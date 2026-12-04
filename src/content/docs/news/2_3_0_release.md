@@ -1,6 +1,7 @@
 ---
 title: "Diesel 2.3.0"
 lang: "en-US"
+date: 2025-09-12
 ---
 
 
