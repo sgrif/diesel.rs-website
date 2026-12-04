@@ -1,0 +1,10 @@
+---
+// src/components/PageTitle.astro
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import PublishDate from './PublishDate.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+---
+
+<Default />
+<PublishDate date={data.date} lang={data.lang} />

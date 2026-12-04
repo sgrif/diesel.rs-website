@@ -10,9 +10,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "4.0.19",
     "@astrojs/starlight": "^0.41.4",
     "astro": "^7.4.7",
+    "markdown-it": "^15.0.3",
     "rehype-external-links": "^3.0.0",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.5",
     "starlight-changelogs": "^0.5.0"
   }

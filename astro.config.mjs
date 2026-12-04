@@ -81,6 +81,10 @@ export default defineConfig({
 				SocialIcons: './src/components/Header.astro',
 				// Override ThemeProvider to set dark theme as default
 				ThemeProvider: './src/components/ThemeProvider.astro',
+				// Add a mobile menu with the top-level links to the header
+				Header: './src/components/SiteHeader.astro',
+				// Show the publish date below the title of news posts
+				PageTitle: './src/components/PageTitle.astro',
 			},
 			customCss: ['./src/assets/css/main.css'],
 			plugins: [starlightChangelogs()],
@@ -88,6 +92,15 @@ export default defineConfig({
 				plugins: [titleLinkPlugin()],
 			},
 			head: [{
+				// Let browsers and feed readers discover the news feed
+				tag: 'link',
+				attrs: {
+					rel: 'alternate',
+					type: 'application/rss+xml',
+					title: 'Diesel News',
+					href: '/news/rss.xml',
+				},
+			}, {
 				tag: 'script',
 				attrs: {
 					defer: true,

@@ -1,6 +1,7 @@
 ---
 title: "Diesel 2.0.0"
 lang: "en-US"
+date: 2022-08-29
 ---
 
 Diesel 2.0.0 contains the contributions of more than 130 people. More than 1700 commits were submitted
